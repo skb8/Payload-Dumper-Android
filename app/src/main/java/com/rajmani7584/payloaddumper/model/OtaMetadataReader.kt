@@ -13,11 +13,14 @@ import org.apache.commons.compress.archivers.zip.ZipFile
 
 internal class OtaMetadataReader(private val openDescriptor: () -> InputStream) {
     fun read(channel: SeekableByteChannel): OtaMetadata? =
-        ZipFile.builder().setSeekableByteChannel(channel).get().use { zip ->
-            val entry = zip.getEntry(TEXT_ENTRY) ?: zip.getEntry(PROTO_ENTRY) ?: return null
-            if (entry.size > MAX_METADATA_BYTES) throw OtaMetadataTooLargeException()
-            zip.getInputStream(entry).use { decode(entry.name, it) }
-        }
+        ZipFile.builder()
+            .setSeekableByteChannel(channel)
+            .setIgnoreLocalFileHeader(true)
+            .get().use { zip ->
+                val entry = zip.getEntry(TEXT_ENTRY) ?: zip.getEntry(PROTO_ENTRY) ?: return null
+                if (entry.size > MAX_METADATA_BYTES) throw OtaMetadataTooLargeException()
+                zip.getInputStream(entry).use { decode(entry.name, it) }
+            }
 
     fun read(stream: InputStream, checkCancellation: () -> Unit): OtaMetadata? =
         ZipInputStream(stream.buffered()).use { zip ->

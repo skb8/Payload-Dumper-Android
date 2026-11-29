@@ -5,6 +5,10 @@
     <string name="notification_perm_hint">Enable notification permission to process payload in background</string>
     <string name="allow_notifications">Allow notifications</string>
     <string name="nav_bar_analyze">Analyze</string>
+    <string name="analyze_ota_url">OTA ZIP URL</string>
+    <string name="analyze_open_url">Open URL</string>
+    <string name="analyze_invalid_url">Enter an HTTP or HTTPS URL for the OTA ZIP.</string>
+    <string name="analyze_network_error">Could not read the OTA ZIP or its metadata from the URL.</string>
     <string name="analyze_metadata_title">OTA metadata</string>
     <string name="analyze_select_ota">Open OTA ZIP</string>
     <string name="analyze_metadata_missing">No OTA metadata found in this ZIP.</string>

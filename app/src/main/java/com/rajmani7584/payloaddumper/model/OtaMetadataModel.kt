@@ -8,7 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.rajmani7584.payloaddumper.R
 import java.io.IOException
+import java.net.URI
+import java.net.URISyntaxException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,13 +27,39 @@ internal class OtaMetadataModel(application: Application) : AndroidViewModel(app
         application.resources.openRawResource(R.raw.ota_metadata_descriptor)
     }
 
-    fun open(uri: Uri) {
+    private var loadJob: Job? = null
+
+    fun open(uri: Uri) = load(R.string.analyze_metadata_read_error) { read(uri) }
+
+    fun openUrl(value: String) {
+        val uri = try {
+            URI(value.trim())
+        } catch (_: URISyntaxException) {
+            null
+        }
+        val scheme = uri?.scheme?.lowercase()
+        if (uri?.host.isNullOrEmpty() || (scheme != "http" && scheme != "https")) {
+            mutableState.value = OtaMetadataState.Error(R.string.analyze_invalid_url)
+            return
+        }
+        load(R.string.analyze_network_error) {
+            val coroutineContext = currentCoroutineContext()
+            reader.read(checkNotNull(uri).toURL(), coroutineContext::ensureActive)
+        }
+    }
+
+    fun cancel() {
+        loadJob?.cancel()
+        mutableState.value = OtaMetadataState.Idle
+    }
+
+    private fun load(@StringRes readError: Int, readMetadata: suspend () -> OtaMetadata?) {
         if (mutableState.value == OtaMetadataState.Loading) return
         mutableState.value = OtaMetadataState.Loading
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             mutableState.value = withContext(Dispatchers.IO) {
                 try {
-                    val metadata = read(uri)
+                    val metadata = readMetadata()
                     if (metadata == null) {
                         OtaMetadataState.Error(R.string.analyze_metadata_missing)
                     } else {
@@ -39,9 +68,9 @@ internal class OtaMetadataModel(application: Application) : AndroidViewModel(app
                 } catch (_: OtaMetadataTooLargeException) {
                     OtaMetadataState.Error(R.string.analyze_metadata_too_large)
                 } catch (_: IOException) {
-                    OtaMetadataState.Error(R.string.analyze_metadata_read_error)
+                    OtaMetadataState.Error(readError)
                 } catch (_: SecurityException) {
-                    OtaMetadataState.Error(R.string.analyze_metadata_read_error)
+                    OtaMetadataState.Error(readError)
                 }
             }
         }

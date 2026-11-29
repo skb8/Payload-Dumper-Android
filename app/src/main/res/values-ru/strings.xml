@@ -1,4 +1,8 @@
 <resources>
+    <string name="analyze_ota_url">Ссылка на OTA ZIP</string>
+    <string name="analyze_open_url">Открыть ссылку</string>
+    <string name="analyze_invalid_url">Введите HTTP- или HTTPS-ссылку на OTA ZIP.</string>
+    <string name="analyze_network_error">Не удалось прочитать OTA ZIP или его метаданные по ссылке.</string>
     <string name="analyze_metadata_title">Метаданные OTA</string>
     <string name="analyze_select_ota">Открыть OTA ZIP</string>
     <string name="analyze_metadata_missing">В этом ZIP нет метаданных OTA.</string>
