@@ -5,6 +5,11 @@
     <string name="notification_perm_hint">Enable notification permission to process payload in background</string>
     <string name="allow_notifications">Allow notifications</string>
     <string name="nav_bar_analyze">Analyze</string>
+    <string name="analyze_metadata_title">OTA metadata</string>
+    <string name="analyze_select_ota">Open OTA ZIP</string>
+    <string name="analyze_metadata_missing">No OTA metadata found in this ZIP.</string>
+    <string name="analyze_metadata_read_error">Could not read the OTA ZIP or its metadata.</string>
+    <string name="analyze_metadata_too_large">The OTA metadata is too large to display.</string>
     <string name="nav_bar_logs">Logs</string>
     <string name="nav_bar_settings">Settings</string>
     <string name="nav_bar_home">Home</string>

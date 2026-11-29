@@ -76,6 +76,7 @@ dependencies {
     implementation(libs.composables)
 
     implementation(libs.protobuf.kotlin)
+    implementation(libs.commons.compress)
 
     implementation(libs.freedroidwarn)
     implementation(libs.androidx.core.splashscreen)

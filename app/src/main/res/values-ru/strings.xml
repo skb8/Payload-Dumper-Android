@@ -1,0 +1,7 @@
+<resources>
+    <string name="analyze_metadata_title">Метаданные OTA</string>
+    <string name="analyze_select_ota">Открыть OTA ZIP</string>
+    <string name="analyze_metadata_missing">В этом ZIP нет метаданных OTA.</string>
+    <string name="analyze_metadata_read_error">Не удалось прочитать OTA ZIP или его метаданные.</string>
+    <string name="analyze_metadata_too_large">Метаданные OTA слишком велики для просмотра.</string>
+</resources>
